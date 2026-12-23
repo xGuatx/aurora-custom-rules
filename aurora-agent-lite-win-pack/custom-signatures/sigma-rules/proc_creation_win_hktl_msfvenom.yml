@@ -13,10 +13,11 @@ logsource:
   category: process_creation
   product: windows
 detection:
-  selection:
+  selection_img:
     Image|contains: 'msfvenom'
+  selection_cli:
     CommandLine|contains: 'msfvenom'
-  condition: selection
+  condition: 1 of selection_*
 falsepositives:
   - Penetration testing activities
 level: high
